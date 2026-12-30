@@ -77,10 +77,17 @@ vendor/bin/sigstore-verify <artifact> sha256:*.jsonl --repository <owner>/<repo>
 
 ## About the trusted root
 
-`trusted_root.json` is a snapshot: good enough for the demo, but a stale or substituted
-trust root silently undermines verification. For real deployments either refresh it
-periodically (it is distributed via TUF) or omit the `--trusted-root` option and let the
-verifier fetch the current root through its built-in TUF client (one network call).
+The offline examples use the bundled `trusted_root.json`. For your own artifacts,
+supply a current snapshot from a trusted source or omit `--trusted-root` to let
+the CLI refresh Sigstore's metadata over TUF. The online path can make several
+requests as it follows root rotations and checks each metadata role.
+
+If you already have a local lock file, run
+`composer update k2gl/sigstore-verify k2gl/tuf --with-dependencies`
+to pick up [Sigstore Verify 1.7.1](https://github.com/k2gl/sigstore-verify/releases/tag/1.7.1)
+and [TUF 1.3.0](https://github.com/k2gl/tuf/releases/tag/1.3.0) or later.
+For applications that refresh metadata across processes, follow the
+[trusted state guide](https://github.com/k2gl/tuf/blob/1.3.0/README.md#preserving-rollback-protection-across-restarts).
 
 ## License
 

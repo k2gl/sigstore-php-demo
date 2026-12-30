@@ -6,18 +6,19 @@ test suite.
 
 ## Running the demo
 
+From the project root with PHP 8.1 or later and Composer:
+
 ```bash
 composer install
+composer check
 ```
 
-Then run the examples, for instance:
+The second command runs the bundled release through both the CLI and PHP API,
+then checks that the verifier rejects an altered file and an unexpected signer.
+All three commands use the bundled trust root and run offline. CI runs the same
+checks on PHP 8.1 and 8.5. Run `composer audit --locked` separately with network access.
 
-```bash
-php verify.php       # verify a real signed release, offline
-php negative.php     # see verification fail on tampered input
-```
-
-See the [README](README.md) for the full walkthrough.
+See the [README](README.md) for the individual commands.
 
 ## Proposing changes
 

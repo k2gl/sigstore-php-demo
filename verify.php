@@ -24,7 +24,7 @@ $lines = file($attestationPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 $bundle = Bundle::fromJson($lines[0]);
 
 // A local trusted root makes the run fully offline; without one, fetch the
-// Sigstore public-good root via TUF — the only network call here.
+// Sigstore public-good root through a TUF metadata refresh.
 $trustedRoot = $trustedRootPath !== null
     ? TrustedRoot::fromJson((string) file_get_contents($trustedRootPath))
     : TrustedRoot::fromSigstorePublicGood();

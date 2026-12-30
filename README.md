@@ -16,7 +16,11 @@ certificate, DSSE envelope with SLSA provenance, Rekor transparency-log proof).
 git clone https://github.com/k2gl/sigstore-php-demo.git
 cd sigstore-php-demo
 composer install
+composer check
 ```
+
+`composer check` runs both verification examples and the two rejection cases offline.
+To run them individually, use the commands below.
 
 Verify the example artifact with the CLI — fully offline, against the bundled
 trusted-root snapshot:

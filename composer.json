@@ -7,5 +7,12 @@
         "php": ">=8.1",
         "k2gl/sigstore-verify": "^1.7.1",
         "k2gl/slsa-provenance": "^1.1"
+    },
+    "scripts": {
+        "check": [
+            "@php vendor/bin/sigstore-verify examples/dsse-1.1.1.tar.gz examples/dsse-1.1.1.tar.gz.sigstore.jsonl --repository k2gl/dsse --workflow attest.yml --ref refs/tags/1.1.1 --trusted-root trusted_root.json",
+            "@php verify.php examples/dsse-1.1.1.tar.gz examples/dsse-1.1.1.tar.gz.sigstore.jsonl k2gl/dsse refs/tags/1.1.1 trusted_root.json",
+            "@php negative.php examples/dsse-1.1.1.tar.gz examples/dsse-1.1.1.tar.gz.sigstore.jsonl k2gl/dsse refs/tags/1.1.1 trusted_root.json"
+        ]
     }
 }

@@ -35,11 +35,4 @@ jobs:
           composer audit --locked
 
       - name: Run the CLI and PHP examples against the bundled trust root
-        run: |
-          artifact=examples/dsse-1.1.1.tar.gz
-          bundle="$artifact.sigstore.jsonl"
-          vendor/bin/sigstore-verify "$artifact" "$bundle" \
-            --repository k2gl/dsse --workflow attest.yml --ref refs/tags/1.1.1 \
-            --trusted-root trusted_root.json
-          php verify.php "$artifact" "$bundle" k2gl/dsse refs/tags/1.1.1 trusted_root.json
-          php negative.php "$artifact" "$bundle" k2gl/dsse refs/tags/1.1.1 trusted_root.json
+        run: composer check
